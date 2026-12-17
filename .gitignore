@@ -1,0 +1,29 @@
+# 构建产物
+build/
+build-*/
+out/
+cmake-build-*/
+install/
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.cache/
+compile_commands.json
+.DS_Store
+*.swp
+*~
+
+# 运行时、压测与临时快照
+*.sock
+*.rrec
+*.snap
+perf.data*
+callgrind.out.*
+*.log
+
+# Archify 本地交互图解缓存
+.archify/
