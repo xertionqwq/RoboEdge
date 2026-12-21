@@ -5,6 +5,8 @@ option(ROBOEDGE_BUILD_TESTS "构建 RoboEdge 单元与集成测试" ON)
 
 add_library(roboedge_core STATIC
     core/src/base/log_sink.cpp
+    core/src/protocol/crc16.cpp
+    core/src/protocol/binary_sensor_protocol.cpp
     core/src/transport/serial_transport.cpp
     core/src/transport/udp_transport.cpp
 )
@@ -50,6 +52,7 @@ if(ROBOEDGE_BUILD_TESTS)
     roboedge_add_unit_test(unique_fd_test)
     roboedge_add_unit_test(serial_transport_test)
     roboedge_add_unit_test(udp_transport_test)
+    roboedge_add_unit_test(binary_sensor_protocol_test)
     # 仅在测试可执行文件内模拟 PTY 难以稳定触发的系统调用返回值。
     target_link_options(unique_fd_test PRIVATE "LINKER:--wrap=close")
     target_link_options(serial_transport_test PRIVATE
